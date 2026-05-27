@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">NavigationApp</string>
+    # newly added line
+    <string name="loading_error">Loading Error</string>
+</resources>

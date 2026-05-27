@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+<!-- Internet Access -->
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+<!-- Location Permissions -->
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+<!-- AAOS Navigation Specific -->
+<uses-permission android:name="android.car.permission.CAR_NAVIGATION_MAPS" />
+<uses-permission android:name="android.car.permission.DISPLAY_CAR_MESSAGE" />
+
+<!-- For storing web cache -->
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+    android:maxSdkVersion="32" tools:ignore="ScopedStorage" />
+
+<application
+    android:allowBackup="true"
+    android:icon="@mipmap/ic_launcher"
+    android:label="@string/app_name"
+    android:roundIcon="@mipmap/ic_launcher_round"
+    android:supportsRtl="true"
+    android:theme="@style/Theme.NavigationApp"
+    android:usesCleartextTraffic="true"
+    tools:targetApi="31">
+
+    <activity
+        android:name=".MainActivity"
+        android:configChanges="orientation|screenSize|keyboardHidden"
+        android:exported="true"
+        android:screenOrientation="landscape"
+        android:theme="@style/Theme.NavigationApp.Fullscreen">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
+    </activity>
+
+    <!-- AAOS Car App Declaration -->
+    <meta-data
+        android:name="com.android.car.application"
+        android:value="true" />
+
+</application>
+</manifest>
